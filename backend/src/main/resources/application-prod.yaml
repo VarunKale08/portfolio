@@ -1,3 +1,11 @@
 server:
   port: ${PORT:8080}
   forward-headers-strategy: native
+
+spring:
+  datasource:
+    hikari:
+      minimum-idle: 0          # keep no idle connections open
+      maximum-pool-size: 3     # free tier doesn't need more
+      idle-timeout: 30000      # close unused connections after 30 seconds
+      keepalive-time: 0        # no background pings to the database
